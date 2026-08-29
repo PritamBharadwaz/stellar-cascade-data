@@ -1,0 +1,452 @@
+{
+  "aesthetic": "bold-editorial",
+  "layout_archetype": "asymmetric-grid",
+  "design_reference": "sanity",
+  "fonts": {
+    "display": {
+      "family": "Cormorant Garamond",
+      "weights": [
+        600,
+        700
+      ]
+    },
+    "body": {
+      "family": "DM Sans",
+      "weights": [
+        400,
+        500
+      ]
+    }
+  },
+  "tokens": {
+    "colors": {
+      "accent": "#c2985b",
+      "primary": "#46321d",
+      "scheme": "light",
+      "secondary": "#e6d3ad"
+    },
+    "typography": {
+      "bodyFont": "DM Sans",
+      "displayFont": "Cormorant Garamond",
+      "fontFamily": "'Playfair Display', 'Inter', serif, sans-serif",
+      "fontType": "serif_headings_sans_body"
+    },
+    "radii": {
+      "default": "20px (cards/blocks), 100% for avatars/photos",
+      "full": "9999px",
+      "lg": "1rem",
+      "sm": "0.25rem"
+    },
+    "shadows": {
+      "default": "soft ambient shadow, not sharp or strong",
+      "lg": "0 8px 24px rgba(0,0,0,0.2)",
+      "md": "0 4px 12px rgba(0,0,0,0.15)",
+      "sm": "0 1px 3px rgba(0,0,0,0.1)"
+    },
+    "spacing": {
+      "2xl": "6rem",
+      "lg": "2rem",
+      "md": "1rem",
+      "sm": "0.5rem",
+      "xl": "4rem",
+      "xs": "0.25rem"
+    }
+  },
+  "shared_components": [
+    {
+      "name": "Header",
+      "path": "src/components/Header.jsx",
+      "purpose": "Sitewide navigation and brand identity.",
+      "props": [
+        "user",
+        "onLoginClick",
+        "onSignupClick",
+        "onLogoutClick"
+      ]
+    },
+    {
+      "name": "Footer",
+      "path": "src/components/Footer.jsx",
+      "purpose": "Sitewide footer.",
+      "props": []
+    },
+    {
+      "name": "HeroFamilyIntro",
+      "path": "src/components/HeroFamilyIntro.jsx",
+      "purpose": "Warm, inviting homepage entry.",
+      "props": [
+        "familyTitle",
+        "intro",
+        "stats",
+        "featuredPhoto"
+      ]
+    },
+    {
+      "name": "FamilyStatsBoard",
+      "path": "src/components/FamilyStatsBoard.jsx",
+      "purpose": "At-a-glance family statistics.",
+      "props": [
+        "statistics"
+      ]
+    },
+    {
+      "name": "FamilyTree",
+      "path": "src/components/FamilyTree.jsx",
+      "purpose": "Visualizes the family connections and heritage dynamically.",
+      "props": [
+        "people",
+        "relationships"
+      ]
+    },
+    {
+      "name": "PersonProfile",
+      "path": "src/components/PersonProfile.jsx",
+      "purpose": "Display all information about a person including history, relationships, photos, and biography.",
+      "props": [
+        "person",
+        "relationships",
+        "photos",
+        "events"
+      ]
+    },
+    {
+      "name": "AddEditPersonForm",
+      "path": "src/components/AddEditPersonForm.jsx",
+      "purpose": "Create or edit any family member, including uploading photographs and defining relationships smoothly.",
+      "props": [
+        "person?",
+        "onSubmit",
+        "peopleList",
+        "mode"
+      ]
+    },
+    {
+      "name": "RelationshipManager",
+      "path": "src/components/RelationshipManager.jsx",
+      "purpose": "Manage all relationships among members.",
+      "props": [
+        "relationships",
+        "people",
+        "onAdd",
+        "onEdit",
+        "onDelete"
+      ]
+    },
+    {
+      "name": "SearchBar",
+      "path": "src/components/SearchBar.jsx",
+      "purpose": "Helps users locate people in the family quickly.",
+      "props": [
+        "onSearch"
+      ]
+    },
+    {
+      "name": "Gallery",
+      "path": "src/components/Gallery.jsx",
+      "purpose": "Shows all family photographs by album or event, allows upload and viewing.",
+      "props": [
+        "albums",
+        "photos",
+        "onUpload",
+        "onFilter"
+      ]
+    },
+    {
+      "name": "AlbumList",
+      "path": "src/components/AlbumList.jsx",
+      "purpose": "Display/manage photo albums for the family.",
+      "props": [
+        "albums",
+        "onEdit",
+        "onDelete"
+      ]
+    },
+    {
+      "name": "Timeline",
+      "path": "src/components/Timeline.jsx",
+      "purpose": "Show family or personal history chronologically.",
+      "props": [
+        "events"
+      ]
+    },
+    {
+      "name": "FamilyStories",
+      "path": "src/components/FamilyStories.jsx",
+      "purpose": "Preserve family memories, stories, and heritage.",
+      "props": [
+        "stories",
+        "onAdd",
+        "onEdit",
+        "onDelete"
+      ]
+    },
+    {
+      "name": "LifeEventForm",
+      "path": "src/components/LifeEventForm.jsx",
+      "purpose": "Manage life events for timeline/history displays.",
+      "props": [
+        "event?",
+        "onSubmit",
+        "personList"
+      ]
+    },
+    {
+      "name": "PhotoUploadForm",
+      "path": "src/components/PhotoUploadForm.jsx",
+      "purpose": "Enables uploading photographs to the database and associating them with albums and people.",
+      "props": [
+        "onUpload",
+        "albumList",
+        "peopleList"
+      ]
+    },
+    {
+      "name": "AlbumForm",
+      "path": "src/components/AlbumForm.jsx",
+      "purpose": "Manage photo albums.",
+      "props": [
+        "album?",
+        "onSubmit"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "Home",
+      "route": "/",
+      "file": "src/pages/Home.jsx",
+      "uses": [
+        "Header",
+        "Footer",
+        "HeroFamilyIntro",
+        "FamilyStatsBoard",
+        "SearchBar"
+      ],
+      "layout_brief": "OPENING MOVE (required, this page only): Staggered hero: headline, subhead and CTA each offset to a different column start, creating a diagonal."
+    },
+    {
+      "name": "FamilyTree",
+      "route": "/family-tree",
+      "file": "src/pages/FamilyTree.jsx",
+      "uses": [
+        "Header",
+        "Footer",
+        "FamilyTree",
+        "SearchBar"
+      ],
+      "layout_brief": "OPEN with a page header composed in the asymmetric-grid style for Display the whole family hierarchy and help users understand connections. — NOT the home page's hero, and NOT a generic centered banner."
+    },
+    {
+      "name": "People",
+      "route": "/people",
+      "file": "src/pages/People.jsx",
+      "uses": [
+        "Header",
+        "Footer",
+        "SearchBar"
+      ],
+      "layout_brief": "OPEN with a page header composed in the asymmetric-grid style for Find and browse everyone in the family, easily locate relatives. — NOT the home page's hero, and NOT a generic centered banner."
+    },
+    {
+      "name": "PersonProfile",
+      "route": "/people/:id",
+      "file": "src/pages/PersonProfile.jsx",
+      "uses": [
+        "Header",
+        "Footer",
+        "PersonProfile",
+        "AddEditPersonForm",
+        "Gallery",
+        "Timeline",
+        "LifeEventForm"
+      ],
+      "layout_brief": "OPEN with a page header composed in the asymmetric-grid style for Give the full details of any family member—history, family, and stories. — NOT the home page's hero, and NOT a generic centered banner."
+    },
+    {
+      "name": "Gallery",
+      "route": "/gallery",
+      "file": "src/pages/Gallery.jsx",
+      "uses": [
+        "Header",
+        "Footer",
+        "Gallery",
+        "AlbumList",
+        "PhotoUploadForm",
+        "AlbumForm"
+      ],
+      "layout_brief": "OPEN with a page header composed in the asymmetric-grid style for Explore all family photographs, albums, and upload new pictures (admin). — NOT the home page's hero, and NOT a generic centered banner."
+    },
+    {
+      "name": "Timeline",
+      "route": "/timeline",
+      "file": "src/pages/Timeline.jsx",
+      "uses": [
+        "Header",
+        "Footer",
+        "Timeline"
+      ],
+      "layout_brief": "OPEN with a page header composed in the asymmetric-grid style for Chronologically represent family developments through generations. — NOT the home page's hero, and NOT a generic centered banner."
+    },
+    {
+      "name": "Stories",
+      "route": "/stories",
+      "file": "src/pages/Stories.jsx",
+      "uses": [
+        "Header",
+        "Footer",
+        "FamilyStories"
+      ],
+      "layout_brief": "OPEN with a page header composed in the asymmetric-grid style for Share and preserve important family stories, especially those not captured anywhere else. — NOT the home page's hero, and NOT a generic centered banner."
+    },
+    {
+      "name": "AdminDashboard",
+      "route": "/admin",
+      "file": "src/pages/AdminDashboard.jsx",
+      "uses": [
+        "Header",
+        "Footer",
+        "FamilyStatsBoard",
+        "AddEditPersonForm",
+        "RelationshipManager",
+        "Gallery",
+        "AlbumList",
+        "FamilyStories",
+        "LifeEventForm",
+        "PhotoUploadForm",
+        "AlbumForm"
+      ],
+      "layout_brief": "OPEN with a page header composed in the asymmetric-grid style for Authenticated area for securely managing all family archive and heritage content. — NOT the home page's hero, and NOT a generic centered banner."
+    },
+    {
+      "name": "Login",
+      "route": "/login",
+      "file": "src/pages/Login.jsx",
+      "uses": [
+        "Header"
+      ],
+      "layout_brief": "OPEN with a page header composed in the asymmetric-grid style for Allow trusted family/admins access the secure backend. — NOT the home page's hero, and NOT a generic centered banner."
+    },
+    {
+      "name": "Signup",
+      "route": "/signup",
+      "file": "src/pages/Signup.jsx",
+      "uses": [
+        "Header"
+      ],
+      "layout_brief": "OPEN with a page header composed in the asymmetric-grid style for Onboard trusted family admins. — NOT the home page's hero, and NOT a generic centered banner."
+    }
+  ],
+  "nav_links": [
+    {
+      "label": "Home",
+      "route": "/"
+    },
+    {
+      "label": "Family Tree",
+      "route": "/family-tree"
+    },
+    {
+      "label": "People",
+      "route": "/people"
+    },
+    {
+      "label": "Stories",
+      "route": "/stories"
+    },
+    {
+      "label": "Gallery",
+      "route": "/gallery"
+    },
+    {
+      "label": "Timeline",
+      "route": "/timeline"
+    }
+  ],
+  "footer_links": [
+    {
+      "label": "Home",
+      "route": "/"
+    },
+    {
+      "label": "FamilyTree",
+      "route": "/family-tree"
+    },
+    {
+      "label": "People",
+      "route": "/people"
+    },
+    {
+      "label": "PersonProfile",
+      "route": "/people/:id"
+    },
+    {
+      "label": "Gallery",
+      "route": "/gallery"
+    },
+    {
+      "label": "Timeline",
+      "route": "/timeline"
+    },
+    {
+      "label": "Stories",
+      "route": "/stories"
+    },
+    {
+      "label": "AdminDashboard",
+      "route": "/admin"
+    },
+    {
+      "label": "Login",
+      "route": "/login"
+    },
+    {
+      "label": "Signup",
+      "route": "/signup"
+    }
+  ],
+  "primary_cta": {
+    "label": "Get Started",
+    "target_route": "/login"
+  },
+  "auth_pattern": "page",
+  "nav_surface": "top",
+  "layout_constraints": {
+    "archetype": "asymmetric-grid",
+    "min_sections": 6,
+    "min_distinct_section_types": 4,
+    "opening_move": "Staggered hero: headline, subhead and CTA each offset to a different column start, creating a diagonal.",
+    "media_rhythm": "Typographic: no photography in the content sections at all — carry the page on type scale, rules and tinted surfaces.",
+    "card_treatment": "Elevated cards with a soft shadow and a lifted hover state; borderless.",
+    "card_grid_arity": "Asymmetric 2:1 — one dominant card beside two stacked smaller ones.",
+    "section_menu": [
+      "split-row (text | media)",
+      "bento tiles (unequal)",
+      "editorial text block",
+      "stat band (large numerals)",
+      "horizontal scroll-snap rail",
+      "full-bleed zone",
+      "comparison or feature table",
+      "numbered process steps",
+      "oversized pull-quote",
+      "FAQ accordion",
+      "logo / trust strip",
+      "inline form band",
+      "timeline",
+      "before-after or toggle panel",
+      "gallery mosaic"
+    ],
+    "banned": [
+      "a centered hero followed immediately by a uniform 3-column card grid",
+      "a uniform 3-column card grid anywhere on the page",
+      "two card-grid sections adjacent to each other",
+      "more than one section using the same composition on the same page",
+      "a page body that is one card grid plus a footer"
+    ]
+  },
+  "brand_mark": {
+    "style": "geometric-glyph",
+    "initials": "HA",
+    "note": "Render this as a hand-authored inline \u003csvg\u003e built from tokens.colors — never an \u003cimg\u003e, never a remote URL, never a text-only wordmark on its own."
+  },
+  "notes": "TYPOGRAPHY: display font \"Cormorant Garamond\" for headings/hero, body font \"DM Sans\" for body/labels — load both from Google Fonts via a \u003clink\u003e in index.html and apply with Tailwind arbitrary classes (font-['Cormorant Garamond'] / font-['DM Sans']). Do NOT substitute DM Serif Display or a generic system font.\n\nDesign DNA: Inspired by genealogy archives, high-end heritage books, and premium modern albums. Soft off-white/ivory background (#f3eee5), muted brown text for main content, accent gold/sand highlights. Elegant, readable serif display for headings (e.g., 'Playfair Display'), paired with warm sans-serif body (e.g., 'Inter', 'IBM Plex Sans'). No glass, no neon, no pseudo-SaaS look. Subtle paper/linen textures as background detail, organic warm shadowing for depth.. Animation: subtle fades and content shifts only, no excessive motion. Interaction: friendly, organic, not mechanical. Buttons: slightly rounded, soft hover transitions. All borders and lines: tan, brown, or accent color—not gray.. Color scheme: light.\n\nAESTHETIC: bold-editorial — chosen for this project. Do NOT substitute another aesthetic and do NOT invert its scheme.\n\nLAYOUT ARCHETYPE: asymmetric-grid — compose each page's sections yourself against \"layout_constraints\" in this spec. There is no pre-written section list: satisfy min_sections, min_distinct_section_types, the opening_move, media_rhythm, card_treatment and card_grid_arity, and violate nothing in \"banned\".\n\nREFERENCE DESIGN SYSTEM: sanity — distil its component treatments (buttons, cards, nav), type scale + tracking, spacing rhythm, and depth/shadow system, and match its level of polish. Its typography is authoritative. Its PALETTE is authoritative only where tokens.colors above already carries it — where it does not, the project aesthetic wins, so do not reach back into this brief for surface or text colors. Never fall back to generic defaults (raw Tailwind gray text, #3B82F6 blue, system fonts). Brief follows:\n\n# Design System Inspired by Sanity\n\n## 1. Visual Theme \u0026 Atmosphere\n\nSanity's website is a developer-content platform rendered as a nocturnal command center -- dark, precise, and deeply structured. The entire experience sits on a near-black canvas (`#0b0b0b`) that reads less like a \"dark mode toggle\" and more like the natural state of a tool built for people who live in terminals. Where most CMS marketing pages reach for friendly pastels and soft illustration, Sanity leans into the gravity of its own product: structured content deserves a structured stage.\n\nThe signature typographic voice is waldenburgNormal -- a distinctive, slightly geometric sans-serif with tight negative letter-spacing (-0.32px to -4.48px at display sizes) that gives headlines a compressed, engineered quality. At 112px hero scale with -4.48px tracking, the type feels almost machined -- like precision-cut steel letterforms. This is paired with IBM Plex Mono for code and technical labels, creating a dual-register voice: editorial authority meets developer credibility.\n\nWhat makes Sanity distinctive is the interplay between its monochromatic dark palette and vivid, saturated accent punctuation. The neutral scale runs from pure black through a tightly controlled gray ramp (`#0b0b0b` -\u003e `#212121` -\u003e `#353535` -\u003e `#797979` -\u003e `#b9b9b9` -\u003e `#ededed` -\u003e `#ffffff`) with no warm or cool bias -- just pure, achromatic precision. Against this disciplined backdrop, a neon green accent (display-p3 green) and electric blue (`#0052ef`) land with the impact of signal lights in a dark control room. The orange-red CTA (`#f36458`) provides the only warm touch in an otherwise cool system.\n\n**Key Characteristics:**\n- Near-black canvas (`#0b0b0b`) as the default, natural environment -- not a dark \"mode\" but the primary identity\n- waldenburgNormal with extreme negative tracking at display sizes, creating a precision-engineered typographic voice\n- Pure achromatic gray scale -- no warm or cool undertones, pure neutral discipline\n- Vivid accent punctuation: neon green, electric blue (`#0052ef`), and coral-red (`#f36458`) against the dark field\n- Pill-shaped primary buttons (99999px radius) contrasting with subtle rounded rectangles (3-6px) for secondary actions\n- IBM Plex Mono as the technical counterweight to the editorial display face\n- Full-bleed dark sections with content contained in measured max-width containers\n- Hover states that shift to electric blue (`#0052ef`) across all interactive elements -- a consistent \"activation\" signal\n\n## 2. Color Palette \u0026 Roles\n\n### Primary Brand\n- **Sanity Black** (`#0b0b0b`): The primary canvas and dominant surface color. Not pure black but close enough to feel absolute. The foundation of the entire visual identity.\n- **Pure Black** (`#000000`): Used for maximum-contrast moments, deep overlays, and certain border accents.\n- **Sanity Red** (`#f36458`): The primary CTA and brand accent -- a warm coral-red that serves as the main call-to-action color. Used for \"Get Started\" buttons and primary conversion points.\n\n### Accent \u0026 Interactive\n- **Electric Blue** (`#0052ef`): The universal hover/active state color across the entire system. Buttons, links, and interactive elements all shift to this blue on hover. Also used as `--color-blue-700` for focus rings and active states.\n- **Light Blue** (`#55beff` / `#afe3ff`): Secondary blue variants used for accent backgrounds, badges, and dimmed blue surfaces.\n- **Neon Green** (`color(display-p3 .270588 1 0)`): A vivid, wide-gamut green used as `--color-fg-accent-green` for success states and premium feature highlights. Falls back to `#19d600` in sRGB.\n- **Accent Magenta** (`color(display-p3 .960784 0 1)`): A vivid wide-gamut magenta for specialized accent moments.\n\n### Surface \u0026 Background\n- **Near Black** (`#0b0b0b`): Default page background and primary surface.\n- **Dark Gray** (`#212121`): Elevated surface color for cards, secondary containers, input backgrounds, and subtle layering above the base canvas.\n- **Medium Dark** (`#353535`): Tertiary surface and border color for creating depth between dark layers.\n- **Pure White** (`#ffffff`): Used for inverted sections, light-on-dark text, and specific button surfaces.\n- **Light Gray** (`#ededed`): Light surface for inverted/light sections and subtle background tints.\n\n### Neutrals \u0026 Text\n- **White** (`#ffffff`): Primary text color on dark surfaces, maximum legibility.\n- **Silver** (`#b9b9b9`): Secondary text, body copy on dark surfaces, muted descriptions, and placeholder text.\n- **Medium Gray** (`#797979`): Tertiary text, metadata, timestamps, and de-emphasized content.\n- **Charcoal** (`#212121`): Text on light/inverted surfaces.\n- **Near Black Text** (`#0b0b0b`): Primary text on white/light button surfaces.\n\n### Semantic\n- **Error Red** (`#dd0000`): Destructive actions, validation errors, and critical warnings -- a pure, high-saturation red.\n- **GPC Green** (`#37cd84`): Privacy/compliance indicator green.\n- **Focus Ring Blue** (`#0052ef`): Focus ring color for accessibility, matching the interactive blue.\n\n### Border System\n- **Dark Border** (`#0b0b0b`): Primary border on dark containers -- barely visible, maintaining minimal containment.\n- **Subtle Border** (`#212121`): Standard border for inputs, textareas, and card edges on dark surfaces.\n- **Medium Border** (`#353535`): More visible borders for emphasized containment and dividers.\n- **Light Border** (`#ffffff`): Border on inverted/light elements or buttons needing contrast separation.\n- **Orange Border** (`color(display-p3 1 0.3333 0)`): Special accent border for highlighted/featured elements.\n\n## 3. Typography Rules\n\n### Font Family\n- **Display / Headline**: `waldenburgNormal`, fallback: `waldenburgNormal Fallback, ui-sans-serif, system-ui`\n- **Body / UI**: `waldenburgNormal`, fallback: `waldenburgNormal Fallback, ui-sans-serif, system-ui`\n- **Code / Technical**: `IBM Plex Mono`, fallback: `ibmPlexMono Fallback, ui-monospace`\n- **Fallback / CJK**: `Helvetica`, fallback: `Arial, Hiragino Sans GB, STXihei, Microsoft YaHei, WenQuanYi Micro Hei`\n\n*Note: waldenburgNormal is a custom typeface. For external implementations, use Inter or Space Grotesk as the sans substitute (geometric, slightly condensed feel). IBM Plex Mono is available on Google Fonts.*\n\n### Hierarchy\n\n| Role | Font | Size | Weight | Line Height | Letter Spacing | Notes |\n|------|------|------|--------|-------------|----------------|-------|\n| Display / Hero | waldenburgNormal | 112px (7rem) | 400 | 1.00 (tight) | -4.48px | Maximum impact, compressed tracking |\n| Hero Secondary | waldenburgNormal | 72px (4.5rem) | 400 | 1.05 (tight) | -2.88px | Large section headers |\n| Section Heading | waldenburgNormal | 48px (3rem) | 400 | 1.08 (tight) | -1.68px | Primary section anchors |\n| Heading Large | waldenburgNormal | 38px (2.38rem) | 400 | 1.10 (tight) | -1.14px | Feature section titles |\n| Heading Medium | waldenburgNormal | 32px (2rem) | 425 | 1.24 (tight) | -0.32px | Card titles, sub\n…(brief truncated)\n"
+}

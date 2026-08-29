@@ -1,0 +1,205 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "method": "GET",
+      "path": "/api/people",
+      "auth": true,
+      "purpose": "Get a list of all family members. Supports search, filters, and pagination.",
+      "request_body": "query_params: {search_term: string, page: int, per_page: int, filter: {generation?: int, branch?: string}}",
+      "response": "{people: Person[], total_count: int}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/people",
+      "auth": true,
+      "purpose": "Add a new family member. Accepts full details and relationships.",
+      "request_body": "{full_name, nickname, gender, photo, date_of_birth, place_of_birth, date_of_death?, place_of_death?, current_location, occupation, education, spouse_ids[], parent_ids[], children_ids[], sibling_ids[], biography, contact_info?, life_events[], notes, visibility}",
+      "response": "{person: Person}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/people/:id",
+      "auth": true,
+      "purpose": "Get detailed profile for a person including relationships and media.",
+      "request_body": "N/A",
+      "response": "{person: Person, relationships: Relationship[], photos: Photo[], life_events: LifeEvent[]}"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/people/:id",
+      "auth": true,
+      "purpose": "Edit an existing family member.",
+      "request_body": "{fields to update using Person model; allow partial updates}",
+      "response": "{person: Person}"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/people/:id",
+      "auth": true,
+      "purpose": "Delete a family member (with proper confirm).",
+      "request_body": "N/A",
+      "response": "{success: boolean}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/relationships",
+      "auth": true,
+      "purpose": "Add a new relationship (parent, child, spouse, sibling).",
+      "request_body": "{person_a_id: uuid, person_b_id: uuid, type: string}",
+      "response": "{relationship: Relationship}"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/relationships/:id",
+      "auth": true,
+      "purpose": "Edit an existing relationship (type or persons).",
+      "request_body": "{type?, person_a_id?, person_b_id?}",
+      "response": "{relationship: Relationship}"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/relationships/:id",
+      "auth": true,
+      "purpose": "Delete a relationship.",
+      "request_body": "N/A",
+      "response": "{success: boolean}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/family-tree",
+      "auth": false,
+      "purpose": "Get complete family tree data (people, relationships, layout info). Used to render dynamic tree visualization.",
+      "request_body": "N/A",
+      "response": "{people: Person[], relationships: Relationship[]}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/photos",
+      "auth": true,
+      "purpose": "Upload a new photo to the designated album. Associates with family members, allows caption/date.",
+      "request_body": "{file: jpeg/png, album_id: uuid, related_person_ids: uuid[], caption: string, date_taken?: date}",
+      "response": "{photo: Photo}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/photos",
+      "auth": false,
+      "purpose": "List all gallery photographs with filter for album/person.",
+      "request_body": "query_params: {album_id?: uuid, person_id?: uuid, page: int, per_page: int}",
+      "response": "{photos: Photo[], total_count: int}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/albums",
+      "auth": false,
+      "purpose": "List all photo albums.",
+      "request_body": "N/A",
+      "response": "{albums: Album[]}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/albums",
+      "auth": true,
+      "purpose": "Create a new album.",
+      "request_body": "{title: string, description?: string, cover_photo_id?: uuid}",
+      "response": "{album: Album}"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/albums/:id",
+      "auth": true,
+      "purpose": "Edit an album's details.",
+      "request_body": "{title?: string, description?: string, cover_photo_id?: uuid}",
+      "response": "{album: Album}"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/albums/:id",
+      "auth": true,
+      "purpose": "Delete an album.",
+      "request_body": "N/A",
+      "response": "{success: boolean}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/life-events",
+      "auth": false,
+      "purpose": "Get timeline life events (optionally filtered by person/family).",
+      "request_body": "query_params: {person_id?: uuid}",
+      "response": "{events: LifeEvent[]}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/life-events",
+      "auth": true,
+      "purpose": "Add a new life event (family or person).",
+      "request_body": "{title: string, description: string, date: date, type: string, person_id?: uuid, album_id?: uuid, photo_ids?: uuid[]}",
+      "response": "{event: LifeEvent}"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/life-events/:id",
+      "auth": true,
+      "purpose": "Edit a life event.",
+      "request_body": "{fields to update}",
+      "response": "{event: LifeEvent}"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/life-events/:id",
+      "auth": true,
+      "purpose": "Delete a life event.",
+      "request_body": "N/A",
+      "response": "{success: boolean}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/stories",
+      "auth": false,
+      "purpose": "List all family stories (with filters).",
+      "request_body": "query_params: {author_id?: uuid, date_from?: date, date_to?: date}",
+      "response": "{stories: FamilyStory[]}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/stories",
+      "auth": true,
+      "purpose": "Create a new family story.",
+      "request_body": "{title, date, author_id, content, photo_ids, related_person_ids, visibility}",
+      "response": "{story: FamilyStory}"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/stories/:id",
+      "auth": true,
+      "purpose": "Edit a family story.",
+      "request_body": "{fields to update}",
+      "response": "{story: FamilyStory}"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/stories/:id",
+      "auth": true,
+      "purpose": "Delete a family story.",
+      "request_body": "N/A",
+      "response": "{success: boolean}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/statistics",
+      "auth": false,
+      "purpose": "Get core family statistics: members, generations, branches, albums, photos.",
+      "request_body": "N/A",
+      "response": "{members_count, generations_count, branches_count, albums_count, photos_count}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/search",
+      "auth": false,
+      "purpose": "Search for people by name, nickname, occupation, location.",
+      "request_body": "query_params: {q: string}",
+      "response": "{results: Person[]}"
+    }
+  ]
+}

@@ -1,0 +1,1209 @@
+{
+  "project_metadata": {
+    "project_name": "heritage-archive-works",
+    "project_category": "other",
+    "description": "A thoughtfully crafted Family Tree and Heritage web platform, combining the warmth and character of a historical family album with modern interactive genealogy features. Supports easy management of people, relationships, galleries, timelines, privacy, and stories, with a stylish, welcoming UI, proper relational database, and strong focus on real-world usability—never a cold SaaS dashboard.",
+    "core_purpose": "To create an interactive, beautiful, and secure digital family heritage archive and dynamic family tree. Anyone in the family can intuitively explore connections, stories, photos, and history, while admins can easily manage and preserve sensitive data and family memories.",
+    "target_audience": "Families wishing to document, explore, and share their heritage across generations—especially those wanting a trusted, private archive accessible to tech-savvy and non-technical family members alike.",
+    "key_features": [
+      "Beautiful, inviting homepage with family introduction, statistics, and photo",
+      "Fully interactive family tree (zoom, pan, expand/collapse, connect relationships)",
+      "Comprehensive people directory and profile pages",
+      "Easy admin management of all family members, relationships, and info—no coding needed",
+      "Flexible relationship model (parent, child, spouse, sibling)",
+      "Photo gallery and albums, with upload and person linking",
+      "Editorial family stories and events timeline",
+      "Privacy controls per-person and per-story (public/family-only/private)",
+      "Secure authentication for admin areas",
+      "Smart search (name, nickname, occupation, location)",
+      "Responsive, mobile-friendly UI—family tree especially usable on mobile",
+      "Realistic seeded sample data with multiple generations, branches, stories, and albums"
+    ]
+  },
+  "brand_facts": {
+    "business_name": "",
+    "tagline": "",
+    "phones": [],
+    "emails": [],
+    "whatsapp": "",
+    "addresses": [],
+    "locations": [],
+    "services": [],
+    "social_links": {},
+    "extra_facts": {}
+  },
+  "frontend": {
+    "pages": [
+      {
+        "page_name": "Home",
+        "route": "/",
+        "show_in_nav": true,
+        "nav_order": 1,
+        "purpose": "Serve as a welcoming digital family album and entry point to the heritage site.",
+        "description": "Homepage introducing the family heritage site. Uses HeroFamilyIntro at top, followed by FamilyStatsBoard, a short family history, and a featured photograph. SearchBar visible after hero for navigating to people/profiles. Warm, soft layout with minimal chrome.",
+        "sections": [
+          "Header",
+          "HeroFamilyIntro",
+          "FamilyStatsBoard",
+          "ShortFamilyHistoryBlock",
+          "FeaturedFamilyPhotoBlock",
+          "SearchBar",
+          "Footer"
+        ],
+        "content_notes": "Features a warm, welcoming family introduction. Visually layered hero with family title/crest, succinct intro. Prominent Explore and Meet buttons, family statistics, featured photo, and a small heritage/history block. Below, search bar for people. Footer. All elements use soft off-white/ivory backgrounds, natural margins, tasteful accent lines—not a corporate or SaaS style.",
+        "data_needs": [
+          "/api/statistics",
+          "/api/people",
+          "/api/photos"
+        ],
+        "is_protected": false
+      },
+      {
+        "page_name": "FamilyTree",
+        "route": "/family-tree",
+        "show_in_nav": true,
+        "nav_order": 2,
+        "purpose": "Display the whole family hierarchy and help users understand connections.",
+        "description": "Family Tree page with fully interactive dynamic tree. Vertical or horizontal orientation, zoomable, panning via React Flow. Nodes are cards with avatars and names. Click node to open profile modal. Branch expand/collapse. Responsive mobile handling of branch depth.",
+        "sections": [
+          "Header",
+          "SearchBar",
+          "FamilyTree",
+          "Footer"
+        ],
+        "content_notes": "Spans full width for large tree, horizontal scroll for generations. On mobile, tree collapses branches; tap/drag to move. Shows each person as node (photo, name), relationships as colored lines. Clicking any person opens PersonProfile modal. At top: search bar.",
+        "data_needs": [
+          "/api/family-tree"
+        ],
+        "is_protected": false
+      },
+      {
+        "page_name": "People",
+        "route": "/people",
+        "show_in_nav": true,
+        "nav_order": 3,
+        "purpose": "Find and browse everyone in the family, easily locate relatives.",
+        "description": "Comprehensive listing of all family members. Each entry gives major info, with an avatar, and links to the full profile. Filters by branch/generation.",
+        "sections": [
+          "Header",
+          "SearchBar",
+          "PeopleDirectoryGrid",
+          "Footer"
+        ],
+        "content_notes": "Directory list/grid of all people sorted by generation or alphabetical. Card or row style: avatar, name, birth-death, branch. Click row goes to profile. Top: search bar, filters. Use background sections that recall paper/envelope textures, not gray dashboard.",
+        "data_needs": [
+          "/api/people"
+        ],
+        "is_protected": false
+      },
+      {
+        "page_name": "PersonProfile",
+        "route": "/people/:id",
+        "show_in_nav": false,
+        "nav_order": 4,
+        "purpose": "Give the full details of any family member—history, family, and stories.",
+        "description": "Individual person's full information page, both publicly visible and private fields clearly marked. Displays relationships with linkable avatars, life timeline, story/biography, and personal gallery.",
+        "sections": [
+          "Header",
+          "PersonProfile",
+          "Footer"
+        ],
+        "content_notes": "Full profile layout. Large circular photo, elegant heading with name, short info below. Relationship panels and chips: parents, spouse, children, siblings (show avatars and names). Timeline list below. Gallery grid of personal images. Admins see edit/delete/life event buttons.",
+        "data_needs": [
+          "/api/people/:id",
+          "/api/photos?person_id",
+          "/api/life-events?person_id"
+        ],
+        "is_protected": false
+      },
+      {
+        "page_name": "Gallery",
+        "route": "/gallery",
+        "show_in_nav": true,
+        "nav_order": 5,
+        "purpose": "Explore all family photographs, albums, and upload new pictures (admin).",
+        "description": "Clean, inviting gallery of all family photos, sorted into albums. Responsive, minimal. No card clutter.",
+        "sections": [
+          "Header",
+          "AlbumList",
+          "Gallery",
+          "Footer"
+        ],
+        "content_notes": "Tabs for albums at top. Main grid shows photos, with year badges and captions inline. Gallery is responsive masonry. Click opens lightbox cycling. Admin: big upload button top-right; on hover edit/delete. Individual album: breadcrumb, sorting options.",
+        "data_needs": [
+          "/api/albums",
+          "/api/photos"
+        ],
+        "is_protected": false
+      },
+      {
+        "page_name": "Timeline",
+        "route": "/timeline",
+        "show_in_nav": true,
+        "nav_order": 6,
+        "purpose": "Chronologically represent family developments through generations.",
+        "description": "Displays important family and individual life events. Timeline auto-generates from database records for births, marriages, etc.",
+        "sections": [
+          "Header",
+          "Timeline",
+          "Footer"
+        ],
+        "content_notes": "Editorial vertical timeline of events, colored icons show type (birth, marriage, achievement). Each event has a badge, date, main text, images if available. Clean but warm timeline; avoids SaaS styles. Mobile: stepper scroll.",
+        "data_needs": [
+          "/api/life-events"
+        ],
+        "is_protected": false
+      },
+      {
+        "page_name": "Stories",
+        "route": "/stories",
+        "show_in_nav": true,
+        "nav_order": 7,
+        "purpose": "Share and preserve important family stories, especially those not captured anywhere else.",
+        "description": "Family Stories section sharing memories, histories, anecdotes. Editorially styled, very readable.",
+        "sections": [
+          "Header",
+          "FamilyStories",
+          "Footer"
+        ],
+        "content_notes": "Journal-like list/grid of all family stories: title, author, date, snippet, photo thumb. Clicking opens full story with images/text and author. Admin controls for edit/delete create. Accent drop-caps and serif display for headings.",
+        "data_needs": [
+          "/api/stories"
+        ],
+        "is_protected": false
+      },
+      {
+        "page_name": "AdminDashboard",
+        "route": "/admin",
+        "show_in_nav": false,
+        "nav_order": 8,
+        "purpose": "Authenticated area for securely managing all family archive and heritage content.",
+        "description": "Admin dashboard for managing all family data—members, relationships, photos, stories, and privacy. Bulk actions, relationship/branch views, import/export tools.",
+        "sections": [
+          "Header",
+          "FamilyStatsBoard",
+          "PeopleDirectoryGrid",
+          "RelationshipManager",
+          "Gallery",
+          "FamilyStories",
+          "Timeline",
+          "Footer"
+        ],
+        "content_notes": "Admin-only. Dashboard grid/cards for managing people, relationships, albums/photos, stories/events. Shortcuts for quick add/edit/delete. Shows key stats, latest changes, and appropriate warnings for privacy/deletion actions. Access protected by auth.",
+        "data_needs": [
+          "/api/people",
+          "/api/relationships",
+          "/api/albums",
+          "/api/photos",
+          "/api/life-events",
+          "/api/stories",
+          "/api/statistics"
+        ],
+        "is_protected": true
+      },
+      {
+        "page_name": "Login",
+        "route": "/login",
+        "show_in_nav": false,
+        "nav_order": 9,
+        "purpose": "Allow trusted family/admins access the secure backend.",
+        "description": "Authentication page for admins to log in to edit the family archive.",
+        "sections": [
+          "Header",
+          "LoginForm",
+          "Footer"
+        ],
+        "content_notes": "Simple login form, no unnecessary decoration. Warm subtle background, input fields with clear focus, password field toggle. Forgot password link. Login and cancel buttons. Links to signup if enabled.",
+        "data_needs": [],
+        "is_protected": false
+      },
+      {
+        "page_name": "Signup",
+        "route": "/signup",
+        "show_in_nav": false,
+        "nav_order": 10,
+        "purpose": "Onboard trusted family admins.",
+        "description": "Allows new admin account creation; can be locked to invited emails only.",
+        "sections": [
+          "Header",
+          "SignupForm",
+          "Footer"
+        ],
+        "content_notes": "Signup page for new admin users; only used if registration by email is enabled. Warm, minimal design.",
+        "data_needs": [],
+        "is_protected": false
+      }
+    ],
+    "navigation": {
+      "type": "navbar",
+      "position": "top",
+      "style": "horizontal, minimal, with elegant serif family name and accent underline",
+      "has_logo": true,
+      "has_search": true,
+      "extra_items": [],
+      "links": [
+        {
+          "label": "Home",
+          "route": "/"
+        },
+        {
+          "label": "Family Tree",
+          "route": "/family-tree"
+        },
+        {
+          "label": "People",
+          "route": "/people"
+        },
+        {
+          "label": "Stories",
+          "route": "/stories"
+        },
+        {
+          "label": "Gallery",
+          "route": "/gallery"
+        },
+        {
+          "label": "Timeline",
+          "route": "/timeline"
+        }
+      ]
+    },
+    "theme": {
+      "design_dna": "Inspired by genealogy archives, high-end heritage books, and premium modern albums. Soft off-white/ivory background (#f3eee5), muted brown text for main content, accent gold/sand highlights. Elegant, readable serif display for headings (e.g., 'Playfair Display'), paired with warm sans-serif body (e.g., 'Inter', 'IBM Plex Sans'). No glass, no neon, no pseudo-SaaS look. Subtle paper/linen textures as background detail, organic warm shadowing for depth.",
+      "color_scheme": "light",
+      "primary_color": "#46321d",
+      "secondary_color": "#e6d3ad",
+      "accent_color": "#c2985b",
+      "font_family": "'Playfair Display', 'Inter', serif, sans-serif",
+      "font_type": "serif_headings_sans_body",
+      "border_radius": "20px (cards/blocks), 100% for avatars/photos",
+      "shadow_style": "soft ambient shadow, not sharp or strong",
+      "animation_style": "subtle fades and content shifts only, no excessive motion",
+      "interaction_style": "friendly, organic, not mechanical. Buttons: slightly rounded, soft hover transitions. All borders and lines: tan, brown, or accent color—not gray."
+    },
+    "components": [
+      {
+        "component_name": "Header",
+        "type": "layout",
+        "description": "A stately, minimal horizontal header. Left: Logo/Family name in an elegant serif, dark brown on warm off-white background. Navigation links are medium-weight, spaced inline to the right (Home, Family Tree, People, Stories, Gallery, Timeline). Right end: Login/Admin button or User menu. Subtle bottom border, soft shadow.",
+        "used_on": [
+          "Home",
+          "FamilyTree",
+          "People",
+          "PersonProfile",
+          "Gallery",
+          "Timeline",
+          "Stories",
+          "AdminDashboard",
+          "Login",
+          "Signup"
+        ],
+        "purpose": "Sitewide navigation and brand identity.",
+        "props": [
+          "user",
+          "onLoginClick",
+          "onSignupClick",
+          "onLogoutClick"
+        ]
+      },
+      {
+        "component_name": "Footer",
+        "type": "layout",
+        "description": "Thin footer on soft ivory background, muted text, light border top. Contains site copyright, link to privacy page, and optional family crest image.",
+        "used_on": [
+          "Home",
+          "FamilyTree",
+          "People",
+          "PersonProfile",
+          "Gallery",
+          "Timeline",
+          "Stories",
+          "AdminDashboard"
+        ],
+        "purpose": "Sitewide footer.",
+        "props": []
+      },
+      {
+        "component_name": "HeroFamilyIntro",
+        "type": "section",
+        "description": "Organic, full-width hero with softly-rounded container, subtle paper texture background, family name/title in elegant large serif, warm accent underline. Below: rich descriptive intro line, stat/summary band (members, generations). To side or background: featured family photograph (rounded, slightly elevated). Prominent Explore Family Tree and Meet the Family buttons.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Warm, inviting homepage entry.",
+        "props": [
+          "familyTitle",
+          "intro",
+          "stats",
+          "featuredPhoto"
+        ]
+      },
+      {
+        "component_name": "FamilyStatsBoard",
+        "type": "section",
+        "description": "Horizontal row or soft card showing key stats (total members, generations, branches, albums). Each stat gets a large, bold number with muted label, separated by slim lines; accent color for icons/digits. Subtle shadow, rounded corners.",
+        "used_on": [
+          "Home",
+          "AdminDashboard"
+        ],
+        "purpose": "At-a-glance family statistics.",
+        "props": [
+          "statistics"
+        ]
+      },
+      {
+        "component_name": "FamilyTree",
+        "type": "visualization",
+        "description": "Dynamic interactive visualization using React Flow or similar lib. Multiple generations in a tree graph, horizontally or vertically oriented. Each person as a mini card/node: photo, name. Connections (parent/child, spouse, sibling) rendered as labeled edges. Supports zoom, pan, branch expand/collapse. Clicking card opens profile modal/page. Elegant subtle colors, not a SaaS dashboard. Responsive: on mobile, tap+drag to move; branches can be collapsed for clarity.",
+        "used_on": [
+          "FamilyTree"
+        ],
+        "purpose": "Visualizes the family connections and heritage dynamically.",
+        "props": [
+          "people",
+          "relationships"
+        ]
+      },
+      {
+        "component_name": "PersonProfile",
+        "type": "section",
+        "description": "Spacious profile page for a person. Large rounded photo on the left, serif name/title, basic info in two neat columns. Relationship summary blocks (parents, spouse(s), children, siblings) with linked avatars. Bio shown in soft text block. Timeline of key events in vertical list along right or below. Gallery grid for personal photos. Private info fields are visually separated with privacy badges. Subtle sepia/tan accents.",
+        "used_on": [
+          "PersonProfile"
+        ],
+        "purpose": "Display all information about a person including history, relationships, photos, and biography.",
+        "props": [
+          "person",
+          "relationships",
+          "photos",
+          "events"
+        ]
+      },
+      {
+        "component_name": "AddEditPersonForm",
+        "type": "form",
+        "description": "Expansive modal or page form. Clean 2-column layout with tight vertical rhythm and light tan backplate. Inputs for name, nickname, gender (select/badge), upload for photo (image preview), date pickers, occupancy, places, education, biography (multiline), contact, notes. Relationship selectors (multiselect dropdowns for parents, siblings, spouse, children with search). Section for life events (add/remove chips). Submit and Cancel buttons, Save loading state. Required fields enforced. Visibly grouped info. Admin-only access.",
+        "used_on": [
+          "AdminDashboard",
+          "PersonProfile"
+        ],
+        "purpose": "Create or edit any family member, including uploading photographs and defining relationships smoothly.",
+        "props": [
+          "person?",
+          "onSubmit",
+          "peopleList",
+          "mode"
+        ]
+      },
+      {
+        "component_name": "RelationshipManager",
+        "type": "form",
+        "description": "Admin-only modal/table for reviewing and editing family relationships. Shows person pairs, relationship types in a clean table. Inline actions: add, edit type, delete with confirmation. Dropdown for selecting relationship type. Uses Pill badges for relationship kind.",
+        "used_on": [
+          "AdminDashboard",
+          "AddEditPersonForm"
+        ],
+        "purpose": "Manage all relationships among members.",
+        "props": [
+          "relationships",
+          "people",
+          "onAdd",
+          "onEdit",
+          "onDelete"
+        ]
+      },
+      {
+        "component_name": "SearchBar",
+        "type": "input",
+        "description": "Soft-edged input with search/magnifier icon left. Typing triggers debounced search via API. Suggestion dropdown shows matching names with avatars, occupations, and locations. Clicking result goes to profile page. Light shadow, rounded border.",
+        "used_on": [
+          "Header",
+          "Home",
+          "FamilyTree",
+          "People"
+        ],
+        "purpose": "Helps users locate people in the family quickly.",
+        "props": [
+          "onSearch"
+        ]
+      },
+      {
+        "component_name": "Gallery",
+        "type": "section",
+        "description": "Photo album display grid. Lightbox/gallery on image click. Albums as top tabs/filters (Old Photos, Gatherings, Weddings etc). Photos have captions, date ribbons. Filter by people. Upload (admin): big '+' button on corner, modal for multi-upload. Clean hover for download/fullscreen.",
+        "used_on": [
+          "Gallery",
+          "PersonProfile",
+          "AdminDashboard"
+        ],
+        "purpose": "Shows all family photographs by album or event, allows upload and viewing.",
+        "props": [
+          "albums",
+          "photos",
+          "onUpload",
+          "onFilter"
+        ]
+      },
+      {
+        "component_name": "AlbumList",
+        "type": "section",
+        "description": "Horizontal scroll row or card list of photo albums, each showing cover photo and album title. Albums ordered by date/priority. Admin: edit/delete buttons on hover.",
+        "used_on": [
+          "Gallery",
+          "AdminDashboard"
+        ],
+        "purpose": "Display/manage photo albums for the family.",
+        "props": [
+          "albums",
+          "onEdit",
+          "onDelete"
+        ]
+      },
+      {
+        "component_name": "Timeline",
+        "type": "visualization",
+        "description": "Vertical timeline visualization of important family events. Soft alternate-side event blocks: date badge, title, icon, description, thumbnail. Color-coded event types (birth, marriage, graduation, etc). Responsive stepper for mobile.",
+        "used_on": [
+          "Timeline",
+          "PersonProfile"
+        ],
+        "purpose": "Show family or personal history chronologically.",
+        "props": [
+          "events"
+        ]
+      },
+      {
+        "component_name": "FamilyStories",
+        "type": "section",
+        "description": "Editorial-style list/grid of stories. Title, author (with avatar), date, intro snippet, thumbnail if available. Full story: longform reading experience, images inline. Admin-only controls for add/edit/delete. Stories can mention related people (chips/badges). Accent drop caps, historic typeface for headers.",
+        "used_on": [
+          "Stories",
+          "AdminDashboard"
+        ],
+        "purpose": "Preserve family memories, stories, and heritage.",
+        "props": [
+          "stories",
+          "onAdd",
+          "onEdit",
+          "onDelete"
+        ]
+      },
+      {
+        "component_name": "LifeEventForm",
+        "type": "form",
+        "description": "Modal or drawer for admin to add/edit/delete a life event for a person/family. Date picker, event type, description, photo selection.",
+        "used_on": [
+          "PersonProfile",
+          "AdminDashboard"
+        ],
+        "purpose": "Manage life events for timeline/history displays.",
+        "props": [
+          "event?",
+          "onSubmit",
+          "personList"
+        ]
+      },
+      {
+        "component_name": "PhotoUploadForm",
+        "type": "form",
+        "description": "Admin modal for uploading one or many family photos. Drag-drop, with preview thumb, album assignment, caption, date, associated people picker.",
+        "used_on": [
+          "Gallery",
+          "AdminDashboard"
+        ],
+        "purpose": "Enables uploading photographs to the database and associating them with albums and people.",
+        "props": [
+          "onUpload",
+          "albumList",
+          "peopleList"
+        ]
+      },
+      {
+        "component_name": "AlbumForm",
+        "type": "form",
+        "description": "Admin modal or inline form for creating/editing albums. Title, description, cover photo selection. Save/cancel.",
+        "used_on": [
+          "AdminDashboard",
+          "Gallery"
+        ],
+        "purpose": "Manage photo albums.",
+        "props": [
+          "album?",
+          "onSubmit"
+        ]
+      }
+    ],
+    "layout": {
+      "has_header": true,
+      "has_footer": true,
+      "has_sidebar": false,
+      "max_width": "1200px",
+      "spacing": "comfortable, 32px+ between main sections, 16-24px between elements",
+      "footer_links": [
+        {
+          "label": "Privacy",
+          "route": "/privacy"
+        }
+      ]
+    }
+  },
+  "backend": {
+    "requires_backend": true,
+    "apis": [
+      {
+        "endpoint": "/api/people",
+        "method": "GET",
+        "purpose": "Get a list of all family members. Supports search, filters, and pagination.",
+        "request_body": "query_params: {search_term: string, page: int, per_page: int, filter: {generation?: int, branch?: string}}",
+        "response": "{people: Person[], total_count: int}",
+        "auth": true,
+        "used_by": [
+          "PeopleDirectory",
+          "FamilyTree",
+          "SearchBar",
+          "AdminDashboard",
+          "FamilyStatisticsBoard"
+        ]
+      },
+      {
+        "endpoint": "/api/people",
+        "method": "POST",
+        "purpose": "Add a new family member. Accepts full details and relationships.",
+        "request_body": "{full_name, nickname, gender, photo, date_of_birth, place_of_birth, date_of_death?, place_of_death?, current_location, occupation, education, spouse_ids[], parent_ids[], children_ids[], sibling_ids[], biography, contact_info?, life_events[], notes, visibility}",
+        "response": "{person: Person}",
+        "auth": true,
+        "used_by": [
+          "AddEditPersonForm",
+          "AdminDashboard"
+        ]
+      },
+      {
+        "endpoint": "/api/people/:id",
+        "method": "GET",
+        "purpose": "Get detailed profile for a person including relationships and media.",
+        "request_body": "N/A",
+        "response": "{person: Person, relationships: Relationship[], photos: Photo[], life_events: LifeEvent[]}",
+        "auth": true,
+        "used_by": [
+          "PersonProfile",
+          "FamilyTree"
+        ]
+      },
+      {
+        "endpoint": "/api/people/:id",
+        "method": "PUT",
+        "purpose": "Edit an existing family member.",
+        "request_body": "{fields to update using Person model; allow partial updates}",
+        "response": "{person: Person}",
+        "auth": true,
+        "used_by": [
+          "AddEditPersonForm",
+          "AdminDashboard"
+        ]
+      },
+      {
+        "endpoint": "/api/people/:id",
+        "method": "DELETE",
+        "purpose": "Delete a family member (with proper confirm).",
+        "request_body": "N/A",
+        "response": "{success: boolean}",
+        "auth": true,
+        "used_by": [
+          "AdminDashboard",
+          "PersonProfile"
+        ]
+      },
+      {
+        "endpoint": "/api/relationships",
+        "method": "POST",
+        "purpose": "Add a new relationship (parent, child, spouse, sibling).",
+        "request_body": "{person_a_id: uuid, person_b_id: uuid, type: string}",
+        "response": "{relationship: Relationship}",
+        "auth": true,
+        "used_by": [
+          "AddEditPersonForm",
+          "RelationshipManager"
+        ]
+      },
+      {
+        "endpoint": "/api/relationships/:id",
+        "method": "PUT",
+        "purpose": "Edit an existing relationship (type or persons).",
+        "request_body": "{type?, person_a_id?, person_b_id?}",
+        "response": "{relationship: Relationship}",
+        "auth": true,
+        "used_by": [
+          "RelationshipManager"
+        ]
+      },
+      {
+        "endpoint": "/api/relationships/:id",
+        "method": "DELETE",
+        "purpose": "Delete a relationship.",
+        "request_body": "N/A",
+        "response": "{success: boolean}",
+        "auth": true,
+        "used_by": [
+          "RelationshipManager"
+        ]
+      },
+      {
+        "endpoint": "/api/family-tree",
+        "method": "GET",
+        "purpose": "Get complete family tree data (people, relationships, layout info). Used to render dynamic tree visualization.",
+        "request_body": "N/A",
+        "response": "{people: Person[], relationships: Relationship[]}",
+        "auth": false,
+        "used_by": [
+          "FamilyTree"
+        ]
+      },
+      {
+        "endpoint": "/api/photos",
+        "method": "POST",
+        "purpose": "Upload a new photo to the designated album. Associates with family members, allows caption/date.",
+        "request_body": "{file: jpeg/png, album_id: uuid, related_person_ids: uuid[], caption: string, date_taken?: date}",
+        "response": "{photo: Photo}",
+        "auth": true,
+        "used_by": [
+          "PhotoUploadForm",
+          "AdminDashboard"
+        ]
+      },
+      {
+        "endpoint": "/api/photos",
+        "method": "GET",
+        "purpose": "List all gallery photographs with filter for album/person.",
+        "request_body": "query_params: {album_id?: uuid, person_id?: uuid, page: int, per_page: int}",
+        "response": "{photos: Photo[], total_count: int}",
+        "auth": false,
+        "used_by": [
+          "Gallery",
+          "PersonProfile"
+        ]
+      },
+      {
+        "endpoint": "/api/albums",
+        "method": "GET",
+        "purpose": "List all photo albums.",
+        "request_body": "N/A",
+        "response": "{albums: Album[]}",
+        "auth": false,
+        "used_by": [
+          "Gallery",
+          "AlbumList"
+        ]
+      },
+      {
+        "endpoint": "/api/albums",
+        "method": "POST",
+        "purpose": "Create a new album.",
+        "request_body": "{title: string, description?: string, cover_photo_id?: uuid}",
+        "response": "{album: Album}",
+        "auth": true,
+        "used_by": [
+          "AlbumForm",
+          "AdminDashboard"
+        ]
+      },
+      {
+        "endpoint": "/api/albums/:id",
+        "method": "PUT",
+        "purpose": "Edit an album's details.",
+        "request_body": "{title?: string, description?: string, cover_photo_id?: uuid}",
+        "response": "{album: Album}",
+        "auth": true,
+        "used_by": [
+          "AlbumForm"
+        ]
+      },
+      {
+        "endpoint": "/api/albums/:id",
+        "method": "DELETE",
+        "purpose": "Delete an album.",
+        "request_body": "N/A",
+        "response": "{success: boolean}",
+        "auth": true,
+        "used_by": [
+          "AdminDashboard"
+        ]
+      },
+      {
+        "endpoint": "/api/life-events",
+        "method": "GET",
+        "purpose": "Get timeline life events (optionally filtered by person/family).",
+        "request_body": "query_params: {person_id?: uuid}",
+        "response": "{events: LifeEvent[]}",
+        "auth": false,
+        "used_by": [
+          "Timeline",
+          "PersonProfile"
+        ]
+      },
+      {
+        "endpoint": "/api/life-events",
+        "method": "POST",
+        "purpose": "Add a new life event (family or person).",
+        "request_body": "{title: string, description: string, date: date, type: string, person_id?: uuid, album_id?: uuid, photo_ids?: uuid[]}",
+        "response": "{event: LifeEvent}",
+        "auth": true,
+        "used_by": [
+          "LifeEventForm",
+          "AdminDashboard"
+        ]
+      },
+      {
+        "endpoint": "/api/life-events/:id",
+        "method": "PUT",
+        "purpose": "Edit a life event.",
+        "request_body": "{fields to update}",
+        "response": "{event: LifeEvent}",
+        "auth": true,
+        "used_by": [
+          "LifeEventForm"
+        ]
+      },
+      {
+        "endpoint": "/api/life-events/:id",
+        "method": "DELETE",
+        "purpose": "Delete a life event.",
+        "request_body": "N/A",
+        "response": "{success: boolean}",
+        "auth": true,
+        "used_by": [
+          "AdminDashboard"
+        ]
+      },
+      {
+        "endpoint": "/api/stories",
+        "method": "GET",
+        "purpose": "List all family stories (with filters).",
+        "request_body": "query_params: {author_id?: uuid, date_from?: date, date_to?: date}",
+        "response": "{stories: FamilyStory[]}",
+        "auth": false,
+        "used_by": [
+          "FamilyStories"
+        ]
+      },
+      {
+        "endpoint": "/api/stories",
+        "method": "POST",
+        "purpose": "Create a new family story.",
+        "request_body": "{title, date, author_id, content, photo_ids, related_person_ids, visibility}",
+        "response": "{story: FamilyStory}",
+        "auth": true,
+        "used_by": [
+          "StoryForm",
+          "AdminDashboard"
+        ]
+      },
+      {
+        "endpoint": "/api/stories/:id",
+        "method": "PUT",
+        "purpose": "Edit a family story.",
+        "request_body": "{fields to update}",
+        "response": "{story: FamilyStory}",
+        "auth": true,
+        "used_by": [
+          "StoryForm"
+        ]
+      },
+      {
+        "endpoint": "/api/stories/:id",
+        "method": "DELETE",
+        "purpose": "Delete a family story.",
+        "request_body": "N/A",
+        "response": "{success: boolean}",
+        "auth": true,
+        "used_by": [
+          "AdminDashboard"
+        ]
+      },
+      {
+        "endpoint": "/api/statistics",
+        "method": "GET",
+        "purpose": "Get core family statistics: members, generations, branches, albums, photos.",
+        "request_body": "N/A",
+        "response": "{members_count, generations_count, branches_count, albums_count, photos_count}",
+        "auth": false,
+        "used_by": [
+          "FamilyStatisticsBoard",
+          "Home"
+        ]
+      },
+      {
+        "endpoint": "/api/search",
+        "method": "GET",
+        "purpose": "Search for people by name, nickname, occupation, location.",
+        "request_body": "query_params: {q: string}",
+        "response": "{results: Person[]}",
+        "auth": false,
+        "used_by": [
+          "SearchBar"
+        ]
+      }
+    ],
+    "database": {
+      "models": [
+        {
+          "model_name": "Person",
+          "fields": [
+            {
+              "name": "id",
+              "type": "uuid (PK)"
+            },
+            {
+              "name": "full_name",
+              "type": "string"
+            },
+            {
+              "name": "nickname",
+              "type": "string"
+            },
+            {
+              "name": "gender",
+              "type": "string"
+            },
+            {
+              "name": "profile_photo_id",
+              "type": "uuid (FK)"
+            },
+            {
+              "name": "date_of_birth",
+              "type": "date"
+            },
+            {
+              "name": "place_of_birth",
+              "type": "string"
+            },
+            {
+              "name": "date_of_death",
+              "type": "date (nullable)"
+            },
+            {
+              "name": "place_of_death",
+              "type": "string (nullable)"
+            },
+            {
+              "name": "current_location",
+              "type": "string"
+            },
+            {
+              "name": "occupation",
+              "type": "string"
+            },
+            {
+              "name": "education",
+              "type": "string"
+            },
+            {
+              "name": "biography",
+              "type": "text"
+            },
+            {
+              "name": "contact_info",
+              "type": "string (nullable)"
+            },
+            {
+              "name": "notes",
+              "type": "text (nullable)"
+            },
+            {
+              "name": "visibility",
+              "type": "enum('public','family','private')"
+            },
+            {
+              "name": "created_at",
+              "type": "timestamp"
+            },
+            {
+              "name": "updated_at",
+              "type": "timestamp"
+            }
+          ],
+          "relationships": [
+            "profile_photo_id → Photo.id",
+            "Person.id ↔ Relationship.person_a_id / Relationship.person_b_id",
+            "Person.id ↔ LifeEvent.person_id",
+            "Person.id ↔ FamilyStory.related_person_ids"
+          ],
+          "indexes": [
+            "full_name",
+            "nickname",
+            "date_of_birth"
+          ]
+        },
+        {
+          "model_name": "Relationship",
+          "fields": [
+            {
+              "name": "id",
+              "type": "uuid (PK)"
+            },
+            {
+              "name": "person_a_id",
+              "type": "uuid (FK)"
+            },
+            {
+              "name": "person_b_id",
+              "type": "uuid (FK)"
+            },
+            {
+              "name": "type",
+              "type": "enum('parent','child','spouse','sibling')"
+            },
+            {
+              "name": "created_at",
+              "type": "timestamp"
+            }
+          ],
+          "relationships": [
+            "person_a_id → Person.id",
+            "person_b_id → Person.id"
+          ],
+          "indexes": [
+            "person_a_id",
+            "person_b_id",
+            "type"
+          ]
+        },
+        {
+          "model_name": "Photo",
+          "fields": [
+            {
+              "name": "id",
+              "type": "uuid (PK)"
+            },
+            {
+              "name": "file_url",
+              "type": "string"
+            },
+            {
+              "name": "caption",
+              "type": "string"
+            },
+            {
+              "name": "date_taken",
+              "type": "date"
+            },
+            {
+              "name": "album_id",
+              "type": "uuid (FK, nullable)"
+            },
+            {
+              "name": "uploaded_by",
+              "type": "uuid (FK)"
+            },
+            {
+              "name": "created_at",
+              "type": "timestamp"
+            }
+          ],
+          "relationships": [
+            "album_id → Album.id",
+            "uploaded_by → User.id",
+            "Photo.id ↔ Person.profile_photo_id"
+          ],
+          "indexes": [
+            "album_id",
+            "date_taken"
+          ]
+        },
+        {
+          "model_name": "Album",
+          "fields": [
+            {
+              "name": "id",
+              "type": "uuid (PK)"
+            },
+            {
+              "name": "title",
+              "type": "string"
+            },
+            {
+              "name": "description",
+              "type": "string (nullable)"
+            },
+            {
+              "name": "cover_photo_id",
+              "type": "uuid (FK, nullable)"
+            },
+            {
+              "name": "created_by",
+              "type": "uuid (FK)"
+            },
+            {
+              "name": "created_at",
+              "type": "timestamp"
+            }
+          ],
+          "relationships": [
+            "cover_photo_id → Photo.id",
+            "created_by → User.id"
+          ],
+          "indexes": [
+            "title"
+          ]
+        },
+        {
+          "model_name": "LifeEvent",
+          "fields": [
+            {
+              "name": "id",
+              "type": "uuid (PK)"
+            },
+            {
+              "name": "person_id",
+              "type": "uuid (FK, nullable)"
+            },
+            {
+              "name": "album_id",
+              "type": "uuid (FK, nullable)"
+            },
+            {
+              "name": "photo_ids",
+              "type": "jsonb[]"
+            },
+            {
+              "name": "type",
+              "type": "string"
+            },
+            {
+              "name": "date",
+              "type": "date"
+            },
+            {
+              "name": "title",
+              "type": "string"
+            },
+            {
+              "name": "description",
+              "type": "text"
+            },
+            {
+              "name": "created_at",
+              "type": "timestamp"
+            }
+          ],
+          "relationships": [
+            "person_id → Person.id",
+            "album_id → Album.id",
+            "photo_ids → Photo.id[]"
+          ],
+          "indexes": [
+            "person_id",
+            "date"
+          ]
+        },
+        {
+          "model_name": "FamilyStory",
+          "fields": [
+            {
+              "name": "id",
+              "type": "uuid (PK)"
+            },
+            {
+              "name": "title",
+              "type": "string"
+            },
+            {
+              "name": "date",
+              "type": "date"
+            },
+            {
+              "name": "author_id",
+              "type": "uuid (FK)"
+            },
+            {
+              "name": "content",
+              "type": "text"
+            },
+            {
+              "name": "photo_ids",
+              "type": "jsonb[]"
+            },
+            {
+              "name": "related_person_ids",
+              "type": "jsonb[]"
+            },
+            {
+              "name": "visibility",
+              "type": "enum('public','family','private')"
+            },
+            {
+              "name": "created_at",
+              "type": "timestamp"
+            }
+          ],
+          "relationships": [
+            "author_id → User.id",
+            "photo_ids → Photo.id[]",
+            "related_person_ids → Person.id[]"
+          ],
+          "indexes": [
+            "title",
+            "date",
+            "author_id"
+          ]
+        }
+      ]
+    },
+    "authentication": {
+      "required": true,
+      "type": "credentials",
+      "providers": [
+        "email_password"
+      ],
+      "protected_apis": null
+    },
+    "external_apis": [],
+    "file_storage": {
+      "required": true,
+      "types": [
+        "jpg",
+        "jpeg",
+        "png"
+      ],
+      "max_size": "5MB"
+    }
+  },
+  "technical_specs": {
+    "frontend": {
+      "framework": "React (Next.js structure)",
+      "routing": "react-router-dom, dynamic routes (/people/:id)",
+      "styling": "Tailwind CSS v4+ with custom theme and textures",
+      "state_management": "react-query or SWR (API data); local state with React hooks",
+      "animation": "subtle fades, section slide-in; family tree with smooth pan/zoom (React Flow)",
+      "dependencies": [
+        "react",
+        "react-dom",
+        "react-router-dom",
+        "tailwindcss",
+        "clsx",
+        "@headlessui/react",
+        "@heroicons/react",
+        "framer-motion",
+        "react-dropzone",
+        "react-flow-renderer",
+        "date-fns"
+      ]
+    },
+    "backend": {
+      "framework": "Go (Gin)",
+      "database": "PostgreSQL 15+",
+      "orm": "GORM",
+      "auth": "internal/auth (credentials)",
+      "dependencies": [
+        "gin",
+        "gorm",
+        "pq",
+        "bcrypt",
+        "jwt-go",
+        "uuid",
+        "validator",
+        "mime/multipart"
+      ]
+    }
+  },
+  "raw_user_prompt": "# Prompt for Claude — Family Tree Website\n\nYou are an experienced full-stack web developer and UI/UX designer. I want you to build a complete, production-quality **Family Tree / Family Heritage website** for my family.\n\nThe website should feel like a **real, thoughtfully designed family heritage website**, not like an AI-generated template or generic SaaS dashboard.\n\n## 1. Overall Design Direction\n\nCreate a warm, elegant, clean, and human-looking website.\n\n### Visual style\n\n* Use a **light-coloured background**.\n* Prefer warm off-white, ivory, cream, very light beige, or subtle paper-like tones rather than a pure white background everywhere.\n* Use dark charcoal/brown text for readability.\n* Use one or two tasteful accent colours.\n* Keep the interface minimal and spacious.\n* Use subtle borders, shadows, rounded corners, and natural spacing.\n* Typography should feel elegant and readable.\n* Avoid excessive gradients.\n* Avoid neon colours.\n* Avoid glassmorphism.\n* Avoid excessive animations.\n* Avoid the typical purple/blue AI-generated SaaS aesthetic.\n* Avoid excessive cards everywhere.\n* Avoid huge unnecessary headings.\n* Avoid making every section look like a dashboard widget.\n\nThe site should feel like a **digital family archive / heritage book combined with a modern interactive family tree**.\n\nUse subtle visual details that make it feel personal and authentic.\n\n## 2. Main Website\n\nCreate the following major sections:\n\n### Home\n\nThe homepage should introduce the family and provide a beautiful entry point into the family tree.\n\nInclude:\n\n* Family name / family title\n* Short introduction\n* A beautiful family-themed visual section\n* \"Explore Family Tree\" button\n* \"Meet the Family\" button\n* Small family statistics such as:\n\n  * Number of family members\n  * Number of generations\n  * Number of family branches\n* A featured family photograph or heritage image\n* A small family history/heritage section\n\nDo not make the homepage look like a corporate landing page.\n\n### Family Tree\n\nThis is the most important section.\n\nCreate a fully interactive family tree.\n\nRequirements:\n\n* Display multiple generations.\n* Show parents, children, spouses and siblings.\n* Each person should have a profile/photo card.\n* Connections between family members should be clearly visible.\n* Allow zooming and panning.\n* Allow expanding/collapsing branches.\n* Allow navigating through generations.\n* Clicking a person should open their detailed profile.\n* The tree should work properly on desktop and mobile.\n* Do not hard-code the family tree.\n\nThe tree must be generated dynamically from database data.\n\nUse an appropriate visualization library such as React Flow, D3.js, or another suitable library.\n\n## 3. Add Family Members\n\nThis is a critical feature.\n\nI need an easy way for an authorized user/admin to **add new family members without changing the code**.\n\nCreate an \"Add Family Member\" interface.\n\nThe form should allow me to enter:\n\n* Full name\n* Nickname\n* Gender\n* Profile photograph\n* Date of birth\n* Place of birth\n* Date of death (optional)\n* Place of death (optional)\n* Current location\n* Occupation\n* Education\n* Spouse\n* Parents\n* Children\n* Siblings\n* Biography / about\n* Contact information (optional)\n* Important life events\n* Notes\n\nAllow uploading a profile photograph.\n\nAfter adding a person, they should automatically appear in the appropriate location in the family tree.\n\n## 4. Editing Family Members\n\nCreate an interface where I can:\n\n* Edit a person's information\n* Change their photograph\n* Add missing information\n* Add or remove relationships\n* Add additional life events\n* Delete a person\n* View their complete profile\n\nChanges should be saved to the database.\n\nDo not require editing source code to modify family information.\n\n## 5. Relationships\n\nThe application must properly model family relationships.\n\nI should be able to specify:\n\n* Parent → Child\n* Child → Parent\n* Husband/Wife/Spouse\n* Siblings\n\nWhen I add a relationship, the family tree should automatically update.\n\nAvoid storing the tree as manually positioned static HTML.\n\nThe database should contain the actual people and relationships, and the frontend should generate the visualization from that data.\n\n## 6. Person Profile Page\n\nWhen someone clicks on a family member, show a beautiful profile page.\n\nInclude:\n\n* Large profile photograph\n* Full name\n* Important basic information\n* Family relationships\n* Parents\n* Spouse\n* Children\n* Siblings\n* Biography\n* Timeline of important events\n* Family photographs\n* Documents, if available\n\nExample:\n\nJohn Doe\n\nBorn: 12 March 1950\nBirthplace: Silchar, Assam\nOccupation: Engineer\n\nAbout:\n[Biography]\n\nFamily:\nParents → ...\nSpouse → ...\nChildren → ...\n\nLife Timeline:\n1950 — Born\n1972 — Graduated\n1975 — Married\n1978 — First child\n...\n\n## 7. Family Photos\n\nCreate a dedicated **Family Gallery**.\n\nFeatures:\n\n* Upload photographs\n* Create albums\n* Add captions\n* Add dates\n* Associate photographs with family members\n* View photographs in a clean gallery\n* Lightbox when clicking an image\n\nPossible albums:\n\n* Old Family Photos\n* Weddings\n* Childhood\n* Family Gatherings\n* Festivals\n* Vacations\n* Family History\n\n## 8. Family Timeline\n\nCreate a chronological family timeline.\n\nShow important events such as:\n\n* Births\n* Marriages\n* Deaths\n* Graduations\n* Major achievements\n* Relocations\n* Family events\n\nThe timeline should be generated from stored data where possible.\n\n## 9. Search\n\nAdd a family member search feature.\n\nI should be able to search:\n\n\"Ramesh\"\n\nand find the relevant family member.\n\nSearch should work across:\n\n* Names\n* Nicknames\n* Occupations\n* Locations\n\n## 10. Family Statistics\n\nCreate a simple family statistics section.\n\nExamples:\n\n12\nFamily Members\n\n4\nGenerations\n\n3\nFamily Branches\n\n8\nFamily Albums\n\nThese numbers should be dynamically calculated from the database.\n\n## 11. Admin / Family Management\n\nCreate an admin area.\n\nThe administrator should be able to:\n\n* Add family members\n* Edit family members\n* Delete family members\n* Create relationships\n* Upload photographs\n* Manage albums\n* Add family stories\n* Manage important events\n\nUse authentication so that only authorized users can modify family information.\n\nNormal visitors should only be able to view information that they are permitted to see.\n\n## 12. Privacy\n\nFamily information is sensitive.\n\nDesign the application so that private information can be protected.\n\nFor example:\n\n* Public information\n* Family-only information\n* Private information\n\nAllow the admin to control visibility where practical.\n\nDo not expose sensitive information unnecessarily.\n\n## 13. Family Stories\n\nCreate a section called **Family Stories**.\n\nThis can contain:\n\n* Memories\n* Stories about ancestors\n* Important family events\n* Historical information\n* Personal experiences\n\nAllow the admin to create, edit and delete stories.\n\nEach story can contain:\n\n* Title\n* Date\n* Author\n* Content\n* Photographs\n* Related family members\n\n## 14. Responsive Design\n\nThe website must work well on:\n\n* Desktop\n* Laptop\n* Tablet\n* Mobile\n\nThe family tree is especially important.\n\nOn mobile, create an intuitive way to navigate the tree rather than simply shrinking the desktop version.\n\n## 15. Tech Stack\n\nUse a modern, maintainable stack.\n\nPreferred:\n\nFrontend:\n\n* Next.js\n* React\n* TypeScript\n* Tailwind CSS\n\nFamily tree:\n\n* React Flow or D3.js\n\nBackend:\n\n* Next.js server/API architecture\n\nDatabase:\n\n* PostgreSQL\n\nORM:\n\n* Prisma\n\nAuthentication:\n\n* A suitable secure authentication solution\n\nImage storage:\n\n* Use a suitable image-storage architecture that can later be connected to Cloudinary, Supabase Storage, S3, or similar.\n\nChoose the simplest reliable architecture that allows this application to actually run locally.\n\n## 16. Database Design\n\nDesign a proper relational database.\n\nAt minimum, create models for:\n\nUser\nPerson\nRelationship\nPhoto\nAlbum\nLifeEvent\nFamilyStory\n\nThe Person model should not contain an arbitrary list of children as manually entered text.\n\nRelationships should be represented properly in the database.\n\nFor example:\n\nPerson\n\n* id\n* name\n* dateOfBirth\n* birthPlace\n* biography\n* photo\n\nRelationship\n\n* id\n* personA\n* personB\n* type\n\nThis allows the family tree to be generated dynamically.\n\n## 17. User Experience\n\nMake the website extremely easy to use.\n\nSomeone with no programming knowledge should be able to:\n\n1. Log into the admin area.\n2. Click \"Add Family Member.\"\n3. Upload a photograph.\n4. Enter their details.\n5. Select their parents/spouse/children.\n6. Save.\n7. See the person automatically appear in the family tree.\n\nThis workflow is one of the most important requirements.\n\n## 18. Avoid AI-Generated Looking UI\n\nThis is extremely important.\n\nDo NOT make the website look like:\n\n* A generic AI dashboard\n* A SaaS landing page\n* A template from an AI website generator\n* A collection of identical cards\n* A futuristic technology website\n\nInstead, take inspiration from:\n\n* Genealogy archives\n* Historical family albums\n* Museum websites\n* Editorial websites\n* Premium heritage archives\n* Modern minimalist photography websites\n\nThe website should feel **warm, personal, trustworthy and timeless**.\n\nUse real-looking content placeholders instead of generic AI marketing copy.\n\nFor example, instead of:\n\n\"Discover your family's incredible journey through generations.\"\n\nPrefer something more natural such as:\n\n\"Preserving the people, stories, and memories that make our family who we are.\"\n\n## 19. Navigation\n\nCreate a simple navigation bar:\n\nFamily Name / Logo\n\nHome\nFamily Tree\nPeople\nStories\nGallery\nTimeline\n\nand an appropriate Login/Admin button.\n\nKeep navigation simple.\n\n## 20. Project Structure\n\nCreate a clean and scalable project structure.\n\nSeparate:\n\n* UI components\n* Pages\n* Database\n* API/server logic\n* Authentication\n* Family tree logic\n* Image handling\n* Utilities\n* Types\n* Styles\n\n## 21. Seed Data\n\nCreate realistic sample family data so that the website is not empty when I first run it.\n\nCreate approximately:\n\n* 3–4 generations\n* 15–25 sample family members\n* Multiple spouses\n* Multiple children\n* Multiple branches\n* Several photographs using placeholders\n* Several timeline events\n\nClearly mark the sample data so I can replace it with my real family information.\n\n## 22. Important Technical Requirements\n\nThe application must actually work.\n\nDo not give me pseudo-code.\n\nGenerate the actual implementation.\n\nInclude:\n\n* Complete source code\n* Database schema\n* Prisma schema\n* API/server functionality\n* Authentication\n* Forms\n* Image upload handling\n* Family tree visualization\n* CRUD operations\n* Responsive UI\n* Seed data\n* Environment variable example\n* Installation instructions\n* Database setup instructions\n* How to run locally\n* How to add my first real family member\n\nMake sure all imports and dependencies are correct.\n\nAvoid unnecessary dependencies.\n\n## 23. Build Order\n\nBuild the project in a logical order:\n\n1. Project setup\n2. Database schema\n3. Authentication\n4. Person CRUD\n5. Relationship management\n6. Family tree visualization\n7. Person profile\n8. Photo upload/gallery\n9. Timeline\n10. Family stories\n11. Search\n12. Admin dashboard\n13. Responsive design\n14. Final UI polish\n\n## 24. Final Requirement\n\nBefore finishing, review the entire application as if you were a senior software engineer.\n\nCheck for:\n\n* Broken imports\n* Missing components\n* Incorrect database relationships\n* TypeScript errors\n* Missing environment variables\n* Broken API calls\n* Broken image handling\n* Mobile layout issues\n* Family-tree relationship errors\n* Security problems\n* Poor UX\n\nFix these issues before presenting the final code.\n\nDo not merely describe what the application should look like.\n\n**Build the actual working website.**\n\nStart by creating the complete project structure and implementation. Then explain exactly how I should install the dependencies, configure the database, run the application, and add my real family members."
+}
